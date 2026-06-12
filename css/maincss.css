@@ -1,0 +1,14 @@
+table#tblproduct table,tr,td,th
+{
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+table#tblproduct table,thead
+{
+    background-color: blue;
+    color:aliceblue
+}
+tbody tr:hover
+{
+    background-color: yellow;
+}

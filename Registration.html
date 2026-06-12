@@ -1,0 +1,91 @@
+<html>
+    <head>
+        <title>About Me</title>
+        <style type="text/css" rel="stylesheet">
+            @import url(css/maincss.css);
+        </style>
+        <script src="js/dataset.js"></script>
+        <script src="js/mainjs.js"></script>
+    </head>
+    <body>
+        <form name="myform"> 
+            <h2>Member Registration</h2>
+            Name(*)<input type="text" name="Name" id="Name"/>
+            <div >
+                <lable>Birthday(*)</lable>
+                <lable>Day</lable>
+                <select name="birth_date" id="birth_date"></select>
+                <lable>Month</lable>
+                <select name="birth_month" id="birth_month"></select>
+                <lable>Year</lable>
+                <select name="birth_year" id="birth_year"></select>
+            </div>
+            <div>
+                <lable>Gender(*)</lable>
+                <input type="radio" name="gender" value="man" checked=“checked”/>Man
+	            <input type="radio" name="gender" value="woman"  check=“checked”/> Woman
+            </div>
+            Email(*)<input type="text" name="email" id="email"/>
+            <div>
+                <lable>Your favorite</lable></br>
+                <input type="checkbox" name="shopping" /> Shopping
+                </br>
+                <input type="checkbox" name="tourism" /> Tourism
+                </br>
+                <input type="checkbox" name="chat" /> Chat
+                </br>
+                <input type="checkbox" name="read" /> Read a book 
+                </br>
+                <input type="checkbox" name="listen" /> Listening to music
+                </br>
+            </div>
+            <div>
+                <lable>Your favorite color:</lable></br>
+                <span style="background-color: blue;"><input type="radio" name="color" value="blue" checked=“checked” />Blue</br></span>
+                <span style="background-color: red;"><input type="radio" name="color" value="red" checked=“checked”/>Red</br></span>
+                <span style="background-color: yellow;"><input type="radio" name="color" value="yellow" checked=“checked”/>Yellow</br></span>
+                <span style="background-color: green;"><input type="radio" name="color" value="green" checked=“checked”/>Green</br></span>
+                <span style="background-color: violet;"><input type="radio" name="color" value="Violet" checked=“checked”/>Violet</br></span>
+            </div>
+            <button type="button" onclick="create_new_member()">Sign up</button>
+            <button type="reset" >Reset</button>
+            <table>
+                <thead>
+                    <td>Name</td>
+                    <td>Email</td>
+                    <td>Gender</td>
+                    <td>Birthday</td>
+                    <td>Hobbies</td>
+                    <td>Colors</td>
+                </thead>
+                <tbody id="memberbody">
+
+                </tbody>
+            </table>
+            <script>
+                load_data(members, document.getElementById("memberbody"));
+            </script>
+            <script>
+                function create_birthday_control()
+                {
+                    birth_date = document.getElementById("birth_date")
+                    for (var i=1; i<=31; i++)
+                    {
+                        birth_date.innerHTML += "<option value='" + i + "'>" + i + "</option>"
+                    }
+                    birth_month = document.getElementById("birth_month")
+                    for (var i=1; i<=12; i++)
+                    {
+                        birth_month.innerHTML += "<option value='" + i + "'>" + i + "</option>"
+                    }
+                    birth_year = document.getElementById("birth_year")
+                    for (var i=1965; i<=2017; i++)
+                    {
+                        birth_year.innerHTML += "<option value='" + i + "'>" + i + "</option>"
+                    }
+                }
+                create_birthday_control()
+            </script>
+        </form>
+    </body>
+</html>
