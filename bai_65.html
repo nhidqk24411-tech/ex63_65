@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic List</title>
+    <style>
+        .box {
+            border: 1px solid gray;
+            padding: 15px;
+            width: 800px;
+        }
+
+        button {
+            margin: 3px;
+            padding: 4px 8px;
+        }
+
+        input {
+            margin: 3px;
+        }
+
+        ul {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div>
+            <button onclick="themNode()">THÊM NODE</button>
+            NỘI DUNG <input type="text" id="noiDungThem">
+            VỊ TRÍ <input type="number" id="viTriThem" min="1">
+        </div>
+
+        <div>
+            <button onclick="xoaNode()">XÓA NODE</button>
+            VỊ TRÍ <input type="number" id="viTriXoa" min="1">
+        </div>
+
+        <div>
+            <button onclick="suaNode()">SỬA</button>
+            NỘI DUNG SỬA <input type="text" id="noiDungSua">
+            VỊ TRÍ <input type="number" id="viTriSua" min="1">
+        </div>
+
+        <h4>Web Node</h4>
+        <ul id="webNode">
+            <li>Data base</li>
+            <li>Web1</li>
+            <li>Web2</li>
+        </ul>
+    </div>
+
+    <script>
+        const ul = document.getElementById("webNode");
+        function themNode() {
+            const noiDung = document.getElementById("noiDungThem").value.trim();
+            const viTri = parseInt(document.getElementById("viTriThem").value);
+            if (noiDung === "") {
+                alert("Vui lòng nhập nội dung!");
+            return;
+            }
+
+            const newLi = document.createElement("li");
+            newLi.textContent = noiDung;
+
+            if (!viTri || viTri > ul.children.length) {
+                ul.appendChild(newLi);
+            } 
+            else {
+                ul.insertBefore(newLi, ul.children[viTri - 1]);
+            }
+
+            document.getElementById("noiDungThem").value = "";
+            document.getElementById("viTriThem").value = "";
+        }
+
+        function xoaNode() {
+            const viTri = parseInt(document.getElementById("viTriXoa").value);
+            if (!viTri || viTri < 1 || viTri > ul.children.length) {
+                alert("Vị trí không hợp lệ!");
+                return;
+            }
+
+            ul.removeChild(ul.children[viTri - 1]);
+            document.getElementById("viTriXoa").value = "";
+        }
+
+        function suaNode() {
+            const noiDungMoi = document.getElementById("noiDungSua").value.trim();
+            const viTri = parseInt(document.getElementById("viTriSua").value);
+
+            if (noiDungMoi === "" || !viTri || viTri < 1 || viTri > ul.children.length) {
+                alert("Vui lòng nhập nội dung và vị trí hợp lệ!");
+                return;
+            }
+
+            const newLi = document.createElement("li");
+            newLi.textContent = noiDungMoi;
+
+            // replaceChild(newNode, oldNode)
+            ul.replaceChild(newLi, ul.children[viTri - 1]);
+
+            document.getElementById("noiDungSua").value = "";
+            document.getElementById("viTriSua").value = "";
+        }
+    </script>
+</body>
+</html>
