@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dang Ky Thanh Vien</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: 20px auto;
+        }
+
+        th, td {
+            border: 2px solid black;
+            padding: 5px 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: blue;
+            color: white;
+        }
+
+        tr:hover {
+            cursor: pointer;
+        }
+
+        .form-section {
+            width: 70%;
+            margin: 20px auto;
+            border: 1px solid gray;
+            padding: 20px;
+        }
+
+        label {
+            display: inline-block;
+            width: 150px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            margin-top: 15px;
+        }
+
+        input[type="text"], input[type="email"] {
+            width: 250px;
+            padding: 3px;
+        }
+
+        select {
+            width: 70px;
+        }
+
+        .color-option {
+            padding: 3px;
+        }
+
+        .blue { background-color: blue; }
+        .red { background-color: red; }
+        .yellow { background-color: yellow; }
+        .green { background-color: green; }
+        .purple { background-color: purple; }
+    </style>
+</head>
+<body>
+    <div class="form-section">
+        <form id="registerForm">
+            <h1>Đăng ký thành viên</h1>
+        <hr>
+            <label for="name">Tên(*)</label>
+            <input type="text" id="name"><br>
+
+            <label>Ngày sinh(*)</label>
+            <label>
+                Ngày:<select id="day"></select>
+            </label>
+
+            <label>Tháng:
+                <select id="month"></select>
+            </label>
+
+            <label>Năm:
+                <select id="year"></select>
+            </label><br>
+
+            <label>Giới tính(*)</label>
+            <input type="radio" name="gender" value="Nam" checked>Nam
+            <input type="radio" name="gender" value="Nữ">Nữ<br>
+
+            <label for="email">Email(*)</label>
+            <input type="text" id="email"><br>
+
+            <label>Sở thích của bạn:</label><br>
+            <input type="checkbox" value="Mua sắm">Mua sắm<br>
+            <input type="checkbox" value="Du lịch">Du lịch<br>
+            <input type="checkbox" value="Tán gẫu">Tán gẫu<br>
+            <input type="checkbox" value="Đọc sách">Đọc sách<br>
+            <input type="checkbox" value="Nghe nhạc">Nghe nhạc<br>
+
+            <label>Màu yêu thích của bạn:</label><br>
+            <label class="color-option blue">
+                <input type="radio" name="color" value="Màu xanh da trời">Màu xanh da trời
+            </label><br>
+
+            <label class="color-option red">
+                <input type="radio" name="color" value="Màu đỏ">Màu đỏ
+            </label><br>
+
+            <label class="color-option yellow">
+                <input type="radio" name="color" value="Màu vàng">Màu vàng
+            </label><br>
+
+            <label class="color-option green">
+                <input type="radio" name="color" value="Màu xanh lá cây">Màu xanh lá cây
+            </label><br>
+
+            <label class="color-option purple">
+                <input type="radio" name="color" value="Màu tím">Màu tím
+            </label><br>
+
+            <div class="btn">
+                <button type="button" onclick="dangKy()">Sign up</button>
+                <button type="reset" >Reset</button>
+            </div>
+
+            <table id="resultTable">
+                <tr>
+                    <th>Tên</th>
+                    <th>Email</th>
+                    <th>Giới tính</th>
+                    <th>Năm sinh</th>
+                    <th>Sở thích</th>
+                    <th>Màu yêu thích</th>
+                </tr>
+
+                <tr>
+                    <td>Nguyễn Văn Bình</td>
+                    <td>binh@gmail.com</td>
+                    <td>Nam</td>
+                    <td>02/12/1990</td>
+                    <td>đọc sách</td>
+                    <td>Màu vàng</td>
+                </tr>
+
+                <tr>
+                    <td>Nguyễn Thị An</td>
+                    <td>nguyenthian@gmail.com</td>
+                    <td>Nữ</td>
+                    <td>01/01/1992</td>
+                    <td>Tán gẫu, đọc sách</td>
+                    <td>Màu đỏ</td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+    <script>
+        const daySelect = document.getElementById("day");
+        const monthSelect = document.getElementById("month");
+        const yearSelect = document.getElementById("year");
+
+        for (let i = 1; i <= 31; i++) {
+            let opt = document.createElement("option");
+            opt.value = opt.text = i;
+            daySelect.add(opt);
+        }
+
+        for (let i = 1; i <= 12; i++) {
+            let opt = document.createElement("option");
+            opt.value = opt.text = i;
+            monthSelect.add(opt);
+        }
+
+        for (let i = 1970; i <= 2025; i++) {
+            let opt = document.createElement("option");
+            opt.value = opt.text = i;
+            yearSelect.add(opt);
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function dangKy() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked')?.value;
+            const day = daySelect.value;
+            const month = monthSelect.value;
+            const year = yearSelect.value;
+
+            // Lấy sở thích
+            const hobbies = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+            .map(cb => cb.value)
+            .join(", ");
+
+            // Lấy màu yêu thích
+            const color = document.querySelector('input[type="radio"]:checked')?.value || "";
+
+            // Kiểm tra hợp lệ
+            if (name === "") {
+            alert("Tên không được bỏ trống!");
+            return;
+            }
+            if (!isValidEmail(email)) {
+            alert("Email không hợp lệ!");
+            return;
+            }
+
+            // Thêm vào table
+            const table = document.getElementById("resultTable");
+            const row = table.insertRow();
+            row.insertCell().textContent = name;
+            row.insertCell().textContent = email;
+            row.insertCell().textContent = gender;
+            row.insertCell().textContent = `${day}/${month}/${year}`;
+            row.insertCell().textContent = hobbies;
+            row.insertCell().textContent = color;
+
+            row.addEventListener("mouseover", function() {
+            this.style.backgroundColor = "yellow";
+            });
+            row.addEventListener("mouseout", function() {
+            this.style.backgroundColor = "white";
+            });
+        }
+
+        function tiep() {
+            document.getElementById("registerForm").reset();
+            document.getElementById("name").focus();
+        }
+
+        document.querySelectorAll("#resultTable tr").forEach((row, i) => {
+            if (i === 0) return;
+            row.addEventListener("mouseover", function() {
+                this.style.backgroundColor = "yellow";
+            });
+            row.addEventListener("mouseout", function() {
+                this.style.backgroundColor = "white";
+            });
+        });
+    </script>
+</body>
+</html>
